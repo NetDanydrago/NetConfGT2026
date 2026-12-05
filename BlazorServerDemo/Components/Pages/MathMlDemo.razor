@@ -1,0 +1,38 @@
+@page "/mathml"
+@rendermode InteractiveServer
+
+<PageTitle>MathML en .NET 11</PageTitle>
+<h1>MathML en .NET 11</h1>
+<p>El botón agrega o retira la fórmula después de cargar la página.</p>
+<button type="button" class="btn btn-primary" @onclick="ToggleFormula">Mostrar u ocultar fórmula</button>
+@if (showFormula)
+{
+    <div class="border rounded p-3 mt-3">
+        <math display="block">
+            <mrow>
+                <msup><mi>a</mi><mn>2</mn></msup>
+                <mo>+</mo>
+                <msup><mi>b</mi><mn>2</mn></msup>
+                <mo>=</mo>
+                <msup><mi>c</mi><mn>2</mn></msup>
+            </mrow>
+        </math>
+    </div>
+}
+
+<details class="mt-4">
+    <summary class="fw-semibold">Ver código del ejemplo</summary>
+    <p class="mt-3 mb-2">Ahora, la fórmula puede agregarse en una actualización interactiva:</p>
+    <pre class="bg-light border rounded p-3"><code>@@if (showFormula)
+{
+    &lt;math display="block"&gt;
+        &lt;msup&gt;&lt;mi&gt;a&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;
+        &lt;mo&gt;+&lt;/mo&gt;
+        &lt;msup&gt;&lt;mi&gt;b&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;
+        &lt;mo&gt;=&lt;/mo&gt;
+        &lt;msup&gt;&lt;mi&gt;c&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;
+    &lt;/math&gt;
+}</code></pre>
+    <p>Antes, al agregar estos elementos interactivamente, podían crearse como elementos HTML en lugar de MathML.</p>
+</details>
+<p class="mt-4"><a href="https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-11?view=aspnetcore-11.0#mathml-namespace-support">Documentación oficial de Microsoft</a></p>

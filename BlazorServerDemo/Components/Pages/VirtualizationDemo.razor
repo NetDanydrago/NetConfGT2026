@@ -1,0 +1,65 @@
+@page "/virtualization"
+@rendermode InteractiveServer
+
+<PageTitle>Virtualize en .NET 11</PageTitle>
+<h1>Virtualize en .NET 11</h1>
+
+<p class="lead"><strong>Antes:</strong> la lista podía saltar al cambiar una fila.<br />
+    <strong>Ahora:</strong> conserva mejor su posición.</p>
+
+<details class="card mb-3">
+    <summary class="card-body fw-semibold">AnchorMode</summary>
+    <div class="card-body pt-0">
+        <p class="mb-2"><strong>None:</strong> sin anclaje · <strong>Start:</strong> inicio · <strong>End:</strong> final</p>
+        <div class="d-flex flex-wrap gap-2">
+            <div class="btn-group mb-3" role="group" aria-label="Modo de anclaje">
+                <button type="button" class="btn @(anchorMode == VirtualizeAnchorMode.None ? "btn-primary" : "btn-outline-primary")" aria-pressed="@(anchorMode == VirtualizeAnchorMode.None)" @onclick="() => SetAnchorMode(VirtualizeAnchorMode.None)">None</button>
+                <button type="button" class="btn @(anchorMode == VirtualizeAnchorMode.Start ? "btn-primary" : "btn-outline-primary")" aria-pressed="@(anchorMode == VirtualizeAnchorMode.Start)" @onclick="() => SetAnchorMode(VirtualizeAnchorMode.Start)">Start</button>
+                <button type="button" class="btn @(anchorMode == VirtualizeAnchorMode.End ? "btn-primary" : "btn-outline-primary")" aria-pressed="@(anchorMode == VirtualizeAnchorMode.End)" @onclick="() => SetAnchorMode(VirtualizeAnchorMode.End)">End</button>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <button type="button" class="btn btn-outline-primary" disabled="@(!isReady)" @onclick="GoToStart">Ir al inicio</button>
+                <button type="button" class="btn btn-outline-primary" disabled="@(!isReady)" @onclick="GoToEnd">Ir al final</button>
+            </div>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+                <button type="button" class="btn btn-primary" @onclick="AddAtStart">+ Al inicio</button>
+                <button type="button" class="btn btn-primary" @onclick="AddAtEnd">+ Al final</button>
+            </div>
+        </div>
+        <pre class="bg-light border rounded p-3 mb-0" aria-label="Código de AnchorMode"><code>&lt;Virtualize Items="items"
+            AnchorMode="@@VirtualizeAnchorMode.@anchorMode" Context="item"&gt;
+    &lt;div&gt;Elemento @@item&lt;/div&gt;
+&lt;/Virtualize&gt;</code></pre>
+    </div>
+</details>
+
+<section class="card">
+    <div class="card-body">
+        <button type="button" class="btn btn-primary mb-2" disabled="@(!isReady)" @onclick="ResizeRowAbove">Cambiar altura arriba ↑</button>
+        @if (resizeMessage is not null)
+        {
+            <p class="mb-2" role="status">@resizeMessage</p>
+        }
+        <div class="virtualize-list border rounded" tabindex="0" aria-label="Lista virtualizada" @ref="listElement">
+            <Virtualize @key="anchorMode" Items="items" AnchorMode="anchorMode" @ref="list" Context="item">
+                <div @key="item" class="virtualize-item">
+                    <strong>Elemento @item</strong>
+                    @if (item % 3 != 0)
+                    {
+                        <div>Contenido de altura variable</div>
+                    }
+                    @if (item % 3 == 2)
+                    {
+                        <div>Una línea adicional</div>
+                    }
+                    <details>
+                        <summary>Expandir</summary>
+                        <p class="mb-0">Esta fila ahora es más alta.</p>
+                    </details>
+                </div>
+            </Virtualize>
+        </div>
+    </div>
+</section>
+
+<p class="mt-3"><a href="https://learn.microsoft.com/es-es/aspnet/core/blazor/components/virtualization?view=aspnetcore-11.0">Documentación oficial</a></p>

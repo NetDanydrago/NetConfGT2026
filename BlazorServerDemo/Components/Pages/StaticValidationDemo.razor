@@ -1,0 +1,44 @@
+@page "/static-validation"
+
+<PageTitle>Validación en SSR estático</PageTitle>
+<h1>Validación en SSR estático</h1>
+<p>En .NET 11, <code>DataAnnotationsValidator</code> permite validar formularios SSR estáticos en el navegador antes de enviarlos.</p>
+
+<section class="card mt-4">
+    <div class="card-body">
+        <h2 class="h4">Counter en SSR estático</h2>
+        <p>El botón no ejecuta <code>@@onclick</code> sin un modo interactivo.</p>
+        <p role="status">Contador: @currentCount</p>
+        <button type="button" class="btn btn-primary" @onclick="IncrementCount">Incrementar</button>
+    </div>
+</section>
+
+<h2 class="h4 mt-4">Formulario de ejemplo</h2>
+<EditForm Model="Model" FormName="static-validation" OnValidSubmit="HandleValidSubmit">
+    <DataAnnotationsValidator />
+    <label class="form-label" for="validation-name">Nombre</label>
+    <InputText id="validation-name" class="form-control" @bind-Value="Model.Name" />
+    <ValidationMessage For="@(() => Model.Name)" />
+    <button type="submit" class="btn btn-primary mt-3">Enviar</button>
+</EditForm>
+@if (submitted)
+{
+    <div class="alert alert-success mt-3">El servidor recibió un nombre válido.</div>
+}
+
+<details class="mt-4">
+    <summary class="fw-semibold">Ver código del ejemplo</summary>
+    <p class="mt-3 mb-2">Modelo, en <code>razor.cs</code>:</p>
+    <pre class="bg-light border rounded p-3"><code>[Required(ErrorMessage = "El nombre es obligatorio.")]
+[StringLength(30, MinimumLength = 3, ErrorMessage = "Usa entre 3 y 30 caracteres.")]
+public string Name { get; set; } = "";</code></pre>
+    <p class="mb-2">Razor, sin modo de renderizado interactivo:</p>
+    <pre class="bg-light border rounded p-3"><code>&lt;EditForm Model="Model" FormName="static-validation" OnValidSubmit="HandleValidSubmit"&gt;
+    &lt;DataAnnotationsValidator /&gt;
+    &lt;InputText @@bind-Value="Model.Name" /&gt;
+    &lt;ValidationMessage For="@@(() =&gt; Model.Name)" /&gt;
+    &lt;button type="submit"&gt;Enviar&lt;/button&gt;
+&lt;/EditForm&gt;</code></pre>
+    <p>Antes de .NET 11, la validación en el navegador de un formulario SSR estático requería una solución adicional.</p>
+</details>
+<p class="mt-4"><a href="https://learn.microsoft.com/en-us/aspnet/core/blazor/forms/validation-client-side?view=aspnetcore-11.0">Documentación oficial de Microsoft</a></p>

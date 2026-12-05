@@ -1,0 +1,66 @@
+@page "/async-validation"
+@rendermode InteractiveServer
+
+<PageTitle>Validación asíncrona en .NET 11</PageTitle>
+<h1>Validación asíncrona en .NET 11</h1>
+<section class="card mt-4">
+    <div class="card-body">
+        <h2 class="h4">Disponibilidad de nombre</h2>
+        <p>Consulta simulada: <code>demo</code> (reservado) o <code>ana</code> (disponible).</p>
+        <EditForm EditContext="editContext" OnValidSubmit="HandleValidSubmit" OnInvalidSubmit="ClearResult">
+            <DataAnnotationsValidator />
+            <label class="form-label" for="username">Nombre de usuario</label>
+            <InputText id="username" class="form-control" @bind-Value="model.Username" />
+            <ValidationMessage For="@(() => model.Username)" />
+            @if (editContext.IsValidationPending() || editContext.IsValidationPending(editContext.Field(nameof(model.Username))))
+            {
+                <p class="mt-2 mb-0 text-secondary" role="status">Comprobando disponibilidad...</p>
+            }
+            @if (editContext.IsValidationFaulted() || editContext.IsValidationFaulted(editContext.Field(nameof(model.Username))))
+            {
+                <p class="mt-2 mb-0 text-danger" role="alert">No se pudo completar la validación.</p>
+            }
+            <button type="submit" class="btn btn-primary mt-3" disabled="@editContext.IsValidationPending()">Comprobar</button>
+        </EditForm>
+        @if (acceptedUsername is not null)
+        {
+            <div class="alert alert-success mt-3 mb-0" role="status">@acceptedUsername está disponible.</div>
+        }
+    </div>
+</section>
+
+<details class="mt-4">
+    <summary class="fw-semibold">Ver código del ejemplo</summary>
+    <p class="mt-3 mb-2"><strong>1. Formulario</strong> · Fragmento que activa la validación.</p>
+    <pre class="bg-light border rounded p-3"><code>&lt;EditForm EditContext="editContext" OnValidSubmit="HandleValidSubmit"
+          OnInvalidSubmit="ClearResult"&gt;
+    &lt;DataAnnotationsValidator /&gt;
+    &lt;InputText @@bind-Value="model.Username" /&gt;
+    &lt;ValidationMessage For="@@(() =&gt; model.Username)" /&gt;
+    &lt;button type="submit"&gt;Comprobar&lt;/button&gt;
+&lt;/EditForm&gt;</code></pre>
+    <p class="mb-2"><strong>2. Modelo</strong> · Aplica la regla al nombre.</p>
+    <pre class="bg-light border rounded p-3"><code>private sealed class RegistrationModel
+{
+    [Required(ErrorMessage = "El nombre es obligatorio.")]
+    [AvailableUsername]
+    public string Username { get; set; } = "";
+}</code></pre>
+    <p class="mb-2"><strong>3. Regla asíncrona</strong> · Comprueba el nombre.</p>
+    <pre class="bg-light border rounded p-3"><code>private sealed class AvailableUsernameAttribute : AsyncValidationAttribute
+{
+    protected override ValidationResult? IsValid(object? value, ValidationContext context) =&gt;
+        throw new InvalidOperationException("Usa validación asíncrona.");
+
+    protected override async Task&lt;ValidationResult?&gt; IsValidAsync(
+        object? value, ValidationContext context, CancellationToken cancellationToken)
+    {
+        await Task.Delay(750, cancellationToken); // Simula una consulta.
+
+        return value is string name &amp;&amp; name.Equals("demo", StringComparison.OrdinalIgnoreCase)
+            ? new ValidationResult("Ese nombre está reservado.", [nameof(RegistrationModel.Username)])
+            : ValidationResult.Success;
+    }
+}</code></pre>
+</details>
+<p class="mt-4"><a href="https://learn.microsoft.com/en-us/aspnet/core/blazor/forms/validation-advanced?view=aspnetcore-11.0#asynchronous-validation">Documentación oficial de Microsoft</a></p>

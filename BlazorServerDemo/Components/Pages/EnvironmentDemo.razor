@@ -1,0 +1,33 @@
+@page "/environment"
+@inject IWebHostEnvironment HostingEnvironment
+
+<PageTitle>EnvironmentView en .NET 11</PageTitle>
+<h1>EnvironmentView en .NET 11</h1>
+<p><code>EnvironmentView</code> muestra contenido según el entorno de ejecución, sin escribir una condición en cada bloque.</p>
+
+<h2 class="h4 mt-4">Resultado</h2>
+<p>Entorno actual: <strong>@HostingEnvironment.EnvironmentName</strong>.</p>
+<EnvironmentView Include="Development">
+    <div class="alert alert-warning">Este mensaje solo aparece en Development.</div>
+</EnvironmentView>
+<EnvironmentView Exclude="Development">
+    <div class="alert alert-info">Este mensaje aparece fuera de Development.</div>
+</EnvironmentView>
+<p>Los nombres se comparan sin distinguir mayúsculas y pueden separarse por comas.</p>
+
+<details class="mt-4">
+    <summary class="fw-semibold">Ver código del ejemplo</summary>
+    <p class="mt-3 mb-2">Antes: consultar el entorno en código.</p>
+    <pre class="bg-light border rounded p-3"><code>@@if (HostingEnvironment.IsDevelopment())
+{
+    &lt;div&gt;Entorno de desarrollo&lt;/div&gt;
+}</code></pre>
+    <p class="mb-2">Ahora:</p>
+    <pre class="bg-light border rounded p-3"><code>&lt;EnvironmentView Include="Development"&gt;
+    &lt;div&gt;Entorno de desarrollo&lt;/div&gt;
+&lt;/EnvironmentView&gt;
+&lt;EnvironmentView Exclude="Development"&gt;
+    &lt;div&gt;Otro entorno&lt;/div&gt;
+&lt;/EnvironmentView&gt;</code></pre>
+</details>
+<p class="mt-4"><a href="https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-11?view=aspnetcore-11.0#environmentview-component">Documentación oficial de Microsoft</a></p>

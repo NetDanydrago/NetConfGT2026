@@ -1,0 +1,111 @@
+@page "/display-name"
+@page "/"
+@rendermode InteractiveServer
+
+<PageTitle>DisplayName en .NET 11</PageTitle>
+
+<h1>DisplayName en .NET 11</h1>
+
+<p>
+    El componente <code>DisplayName</code> obtiene el nombre de una propiedad a partir de sus atributos.
+</p>
+
+<div class="table-responsive">
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Atributo</th>
+                <th scope="col">Uso</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row"><code>[Display]</code></th>
+                <td>
+                    De <code>System.ComponentModel.DataAnnotations</code>. Además del nombre, permite
+                    definir metadatos como descripción y usar recursos para localización. Es la opción recomendada.
+                </td>
+            </tr>
+            <tr>
+                <th scope="row"><code>[DisplayName]</code></th>
+                <td>De <code>System.ComponentModel</code>. Proporciona un nombre para mostrar más sencillo.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<p>
+    Ambos atributos ya existían; la novedad es el componente Blazor <code>&lt;DisplayName /&gt;</code>.
+</p>
+
+<h2 class="h4 mt-4">Formulario de producto</h2>
+<div class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label" for="product-name">
+            <DisplayName For="@(() => product.Name)" />
+        </label>
+        <input id="product-name" class="form-control" @bind="product.Name" />
+        <div class="form-text"><code>[Display]</code> (recomendado)</div>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label" for="product-price">
+            <DisplayName For="@(() => product.Price)" />
+        </label>
+        <input id="product-price" class="form-control" @bind="product.Price" />
+        <div class="form-text"><code>[DisplayName]</code></div>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label" for="product-category">
+            <DisplayName For="@(() => product.Category)" />
+        </label>
+        <input id="product-category" class="form-control" @bind="product.Category" />
+        <div class="form-text">Ambos atributos: prevalece <code>[Display]</code>.</div>
+    </div>
+    <div class="col-md-6">
+        <label class="form-label" for="product-code">
+            <DisplayName For="@(() => product.ProductCode)" />
+        </label>
+        <input id="product-code" class="form-control" @bind="product.ProductCode" />
+        <div class="form-text">Sin atributos: se muestra <code>ProductCode</code>.</div>
+    </div>
+</div>
+
+<details class="mt-4">
+    <summary class="fw-semibold">Ver código del ejemplo</summary>
+    <p class="mt-3 mb-2">Modelo:</p>
+    <pre class="bg-light border rounded p-3"><code>using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
+
+public class Product
+{
+    [Display(Name = "Nombre del producto")]
+    public string Name { get; set; } = "";
+
+    [DisplayName("Precio")]
+    public string Price { get; set; } = "";
+
+    [Display(Name = "Categoría")]
+    [DisplayName("Nombre alternativo")]
+    public string Category { get; set; } = "";
+
+    public string ProductCode { get; set; } = "";
+}</code></pre>
+    <p class="mb-2">Antes: una opción era escribir la etiqueta manualmente en Razor.</p>
+    <pre class="bg-light border rounded p-3"><code>&lt;label for="product-name"&gt;Nombre del producto&lt;/label&gt;
+&lt;input id="product-name" @@bind="product.Name" /&gt;</code></pre>
+    <p>
+        Si cambia el nombre en el modelo, esa etiqueta también debe actualizarse manualmente.
+        También era posible crear una solución propia para leer los atributos.
+    </p>
+    <p class="mb-2">Ahora, con .NET 11: el componente obtiene la etiqueta del modelo.</p>
+    <pre class="bg-light border rounded p-3"><code>&lt;label for="product-name"&gt;
+    &lt;DisplayName For="@@(() =&gt; product.Name)" /&gt;
+&lt;/label&gt;
+&lt;input id="product-name" @@bind="product.Name" /&gt;</code></pre>
+</details>
+
+<p class="mt-4">
+    <a href="https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-11?view=aspnetcore-11.0&amp;tabs=minimal-apis#new-displayname-component-and-support-for-display-and-displayname-attributes">
+        Documentación oficial de Microsoft
+    </a>
+</p>
+

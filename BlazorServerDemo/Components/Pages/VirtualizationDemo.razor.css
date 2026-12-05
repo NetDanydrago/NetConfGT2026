@@ -1,0 +1,15 @@
+.virtualize-list {
+    height: 300px;
+    overflow-y: auto;
+    background: #fff;
+}
+
+.virtualize-item {
+    padding: 0.75rem;
+    border-bottom: 1px solid #e8e2ef;
+}
+
+.virtualize-item:nth-child(even) {
+    background: #f8f6fc;
+}
+

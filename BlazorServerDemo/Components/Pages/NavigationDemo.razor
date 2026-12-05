@@ -1,0 +1,87 @@
+@page "/navigation-demo/{Section}"
+@page "/docs/getting-started/{Section}"
+@rendermode InteractiveServer
+@inject NavigationManager Navigation
+
+<PageTitle>Navegación en .NET 11</PageTitle>
+
+<div class="navigation-demo">
+    <h1>Navegación en .NET 11</h1>
+    <p class="text-secondary mb-4">Prueba el mismo destino con <code>false</code> y <code>true</code>.</p>
+
+    <div class="nav-demo-current">
+        <span class="nav-demo-label">URL ACTUAL</span>
+        <code>@Navigation.Uri</code>
+    </div>
+
+    <div class="nav-demo-input">
+        <span class="nav-demo-label">DESTINO EN LOS CUATRO BOTONES</span>
+        <code>configuration</code>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-xl-6">
+            <section class="card nav-demo-card h-100">
+                <div class="card-body p-4">
+                    <div class="nav-demo-heading">
+                        <span class="nav-demo-number">01</span>
+                        <div>
+                            <span class="nav-demo-label">NAVEGAR DESDE C#</span>
+                            <h2 class="h4 mb-0">NavigateTo</h2>
+                        </div>
+                    </div>
+                    <div class="nav-demo-comparison">
+                        <div class="nav-demo-outcome nav-demo-outcome-root">
+                            <span class="nav-demo-label">FALSE · RUTA BASE</span>
+                            <strong class="nav-demo-result">@BaseDestinationPath</strong>
+                            <button type="button" class="btn btn-outline-primary mt-auto" @onclick="() => GoToConfiguration(false)">NavigateTo: false</button>
+                        </div>
+                        <div class="nav-demo-outcome nav-demo-outcome-relative">
+                            <span class="nav-demo-label">TRUE · URL ACTUAL</span>
+                            <strong class="nav-demo-result">@RelativeDestinationPath</strong>
+                            <button type="button" class="btn btn-primary mt-auto" @onclick="() => GoToConfiguration(true)">NavigateTo: true</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        <div class="col-xl-6">
+            <section class="card nav-demo-card h-100">
+                <div class="card-body p-4">
+                    <div class="nav-demo-heading">
+                        <span class="nav-demo-number">02</span>
+                        <div>
+                            <span class="nav-demo-label">NAVEGAR CON UN ENLACE</span>
+                            <h2 class="h4 mb-0">NavLink</h2>
+                        </div>
+                    </div>
+                    <div class="nav-demo-comparison">
+                        <div class="nav-demo-outcome nav-demo-outcome-root">
+                            <span class="nav-demo-label">FALSE · RUTA BASE</span>
+                            <strong class="nav-demo-result">@BaseDestinationPath</strong>
+                            <NavLink class="btn btn-outline-primary mt-auto" href="configuration" RelativeToCurrentUri="false">NavLink: false</NavLink>
+                        </div>
+                        <div class="nav-demo-outcome nav-demo-outcome-relative">
+                            <span class="nav-demo-label">TRUE · URL ACTUAL</span>
+                            <strong class="nav-demo-result">@RelativeDestinationPath</strong>
+                            <NavLink class="btn btn-primary mt-auto" href="configuration" RelativeToCurrentUri="true">NavLink: true</NavLink>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <NavLink class="btn btn-outline-primary mt-3" href="installation" RelativeToCurrentUri="true">Volver a instalación</NavLink>
+
+    <details class="mt-4">
+        <summary class="fw-semibold">Ver código</summary>
+        <p class="mt-3 mb-2">Ambos ejemplos usan el destino relativo <code>configuration</code>:</p>
+        <pre class="bg-light border rounded p-3"><code>Navigation.NavigateTo("configuration", new NavigationOptions { RelativeToCurrentUri = false });
+Navigation.NavigateTo("configuration", new NavigationOptions { RelativeToCurrentUri = true });
+&lt;NavLink href="configuration" RelativeToCurrentUri="false"&gt;Configuración&lt;/NavLink&gt;
+&lt;NavLink href="configuration" RelativeToCurrentUri="true"&gt;Configuración&lt;/NavLink&gt;</code></pre>
+    </details>
+
+    <p class="mt-3"><a href="https://learn.microsoft.com/en-us/aspnet/core/release-notes/aspnetcore-11?view=aspnetcore-11.0#navigateto-and-navlink-support-for-relative-navigation">Documentación oficial</a></p>
+</div>

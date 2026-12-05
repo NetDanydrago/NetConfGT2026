@@ -1,0 +1,17 @@
+@page "/service-activity"
+@using BlazorWebAssemblyDemo.Services
+@inject ProcessingService Processing
+@implements IDisposable
+
+<PageTitle>Otra página</PageTitle>
+<h1>Otra página</h1>
+<p>El servicio sigue procesando elementos mientras estás aquí.</p>
+
+<div class="card border-0 shadow-sm mb-4" style="max-width: 500px;">
+    <div class="card-body p-4">
+        <p>Al llegar: <strong>@initialCount</strong> elementos</p>
+        <p>Ahora: <strong>@Processing.ProcessedCount</strong> elementos</p>
+        <p class="mb-0">Procesados en esta página: <strong>@(Processing.ProcessedCount - initialCount)</strong></p>
+    </div>
+</div>
+<a class="btn btn-primary" href="hosted-service">← Volver a IHostedService</a>

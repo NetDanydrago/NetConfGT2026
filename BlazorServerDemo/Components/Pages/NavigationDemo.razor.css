@@ -1,0 +1,121 @@
+.navigation-demo .nav-demo-card {
+    border: 1px solid #e8e2ef;
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(29, 27, 48, 0.06);
+}
+
+.navigation-demo .nav-demo-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    margin-bottom: 1.5rem;
+}
+
+.navigation-demo .nav-demo-number {
+    display: inline-grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    background: #f0e9fa;
+    color: #512bd4;
+    font-weight: 700;
+}
+
+.navigation-demo .nav-demo-label {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: #6a0fb8;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.navigation-demo .nav-demo-current {
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 0.75rem;
+    background: #f8f6fb;
+}
+
+.navigation-demo .nav-demo-current code {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #655b70;
+    font-size: 0.78rem;
+}
+
+.navigation-demo .nav-demo-input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.75rem;
+    border: 1px solid #e8e2ef;
+    border-radius: 0.75rem;
+}
+
+.navigation-demo .nav-demo-input .nav-demo-label {
+    margin-bottom: 0;
+}
+
+.navigation-demo .nav-demo-input code {
+    color: #512bd4;
+    font-weight: 700;
+}
+
+.navigation-demo .nav-demo-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.navigation-demo .nav-demo-outcome {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.55rem;
+    min-width: 0;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid;
+}
+
+.navigation-demo .nav-demo-outcome-root {
+    border-color: #f0d7ce;
+    background: #fff7f4;
+}
+
+.navigation-demo .nav-demo-outcome-root .nav-demo-label {
+    color: #a34a32;
+}
+
+.navigation-demo .nav-demo-outcome-relative {
+    border-color: #d8c9f0;
+    background: #f8f4ff;
+}
+
+.navigation-demo .nav-demo-outcome-relative .nav-demo-label {
+    color: #512bd4;
+}
+
+.navigation-demo .nav-demo-result {
+    color: #321453;
+    font-family: var(--bs-font-monospace);
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 575.98px) {
+    .navigation-demo .nav-demo-comparison {
+        grid-template-columns: 1fr;
+    }
+
+    .navigation-demo .nav-demo-input {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.35rem;
+    }
+}

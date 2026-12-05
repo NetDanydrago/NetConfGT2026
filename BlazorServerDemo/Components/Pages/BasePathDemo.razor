@@ -1,0 +1,43 @@
+@page "/base-path"
+@inject NavigationManager Navigation
+
+<PageTitle>BasePath en .NET 11</PageTitle>
+<h1>BasePath en .NET 11</h1>
+<p><code>&lt;BasePath /&gt;</code> genera la etiqueta <code>&lt;base href="..."&gt;</code></p>
+
+<ul>
+    <li>En la raíz: <code>https://sitio.com/</code> → base <code>/</code></li>
+    <li>En una subruta: <code>https://sitio.com/eventos/</code> → base <code>/eventos/</code></li>
+</ul>
+<div class="row g-3">
+    <div class="col-md-6">
+        <section class="card h-100">
+            <div class="card-body">
+                <h3 class="h5">Blazor Web App</h3>
+                <p>Usa <code>&lt;BasePath /&gt;</code> en el <code>&lt;head&gt;</code> de <code>App.razor</code>. Genera la base según la ruta base de la solicitud.</p>
+                <p>También aplica si la Web App usa renderizado WebAssembly interactivo.</p>
+                <pre class="bg-light border rounded p-3 mb-0"><code>&lt;BasePath /&gt;</code></pre>
+            </div>
+        </section>
+    </div>
+    <div class="col-md-6">
+        <section class="card h-100">
+            <div class="card-body">
+                <h3 class="h5">WebAssembly independiente</h3>
+                <p>No usa <code>&lt;BasePath /&gt;</code>. Configura <code>&lt;base&gt;</code> en el <code>&lt;head&gt;</code> de <code>wwwroot/index.html</code>.</p>
+                <p>Por ejemplo, para publicar la app en <code>/eventos/</code>:</p>
+                <pre class="bg-light border rounded p-3 mb-0"><code>&lt;base href="/eventos/" /&gt;</code></pre>
+            </div>
+        </section>
+    </div>
+</div>
+<p class="mt-3">En ambos casos, el servidor debe estar configurado para publicar la app en esa ruta.</p>
+
+<details class="mt-4">
+    <summary class="fw-semibold">Ver código del ejemplo</summary>
+    <p class="mt-3 mb-2">En una Blazor Web App: ruta fija, válida solo si la app está en la raíz del sitio.</p>
+    <pre class="bg-light border rounded p-3"><code>&lt;base href="/" /&gt;</code></pre>
+    <p class="mb-2">Con <code>BasePath</code>, la Web App genera la ruta base:</p>
+    <pre class="bg-light border rounded p-3"><code>&lt;BasePath /&gt;</code></pre>
+</details>
+<p class="mt-4"><a href="https://learn.microsoft.com/es-es/aspnet/core/blazor/host-and-deploy/app-base-path?view=aspnetcore-11.0">Documentación oficial de Microsoft</a></p>

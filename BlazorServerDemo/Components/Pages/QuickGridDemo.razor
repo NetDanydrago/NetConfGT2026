@@ -1,0 +1,48 @@
+@page "/quickgrid"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Components.QuickGrid
+
+<PageTitle>QuickGrid en .NET 11</PageTitle>
+<h1>QuickGrid en .NET 11</h1>
+<p>QuickGrid puede guardar la paginación y el orden en la URL. Cada tabla puede usar nombres de parámetros diferentes y responder a clics en sus filas.</p>
+
+<h2 class="h4 mt-4">Productos</h2>
+<p>Ordena por el encabezado, cambia de página o selecciona una fila. Observa los parámetros <code>page</code>, <code>sort</code> y <code>direction</code> en la URL.</p>
+<QuickGrid Items="products" Pagination="productsPagination" OnRowClick="@((Product product) => SelectProduct(product))" Class="table">
+    <PropertyColumn Property="@(product => product.Name)" Title="Producto" Sortable="true" />
+    <PropertyColumn Property="@(product => product.Price)" Title="Precio" Sortable="true" />
+</QuickGrid>
+<Paginator State="productsPagination" />
+@if (selectedProduct is not null)
+{
+    <p class="mt-2" role="status">Producto seleccionado: <strong>@selectedProduct.Name</strong>.</p>
+}
+
+<h2 class="h4 mt-4">Ciudades</h2>
+<p>Esta segunda tabla usa el prefijo <code>cities_</code> y una paginación independiente.</p>
+<QuickGrid Items="cities" Pagination="citiesPagination" QueryParameterNameOptions="cityQueryNames" Class="table">
+    <PropertyColumn Property="@(city => city.Name)" Title="Ciudad" Sortable="true" />
+    <PropertyColumn Property="@(city => city.Country)" Title="País" Sortable="true" />
+</QuickGrid>
+<Paginator State="citiesPagination" />
+
+<details class="mt-4">
+    <summary class="fw-semibold">Ver código del ejemplo</summary>
+    <p class="mt-3 mb-2">Razor:</p>
+    <pre class="bg-light border rounded p-3"><code>&lt;QuickGrid Items="products" Pagination="productsPagination" OnRowClick="@@((Product product) =&gt; SelectProduct(product))"&gt;
+    &lt;PropertyColumn Property="@@(product =&gt; product.Name)" Title="Producto" Sortable="true" /&gt;
+&lt;/QuickGrid&gt;
+&lt;Paginator State="productsPagination" /&gt;
+
+&lt;QuickGrid Items="cities" Pagination="citiesPagination" QueryParameterNameOptions="cityQueryNames"&gt;
+    &lt;PropertyColumn Property="@@(city =&gt; city.Name)" Title="Ciudad" Sortable="true" /&gt;
+&lt;/QuickGrid&gt;
+&lt;Paginator State="citiesPagination" /&gt;</code></pre>
+    <p class="mb-2">En <code>razor.cs</code>:</p>
+    <pre class="bg-light border rounded p-3"><code>private readonly PaginationState productsPagination = new() { ItemsPerPage = 3 };
+private readonly PaginationState citiesPagination = new() { ItemsPerPage = 3 };
+private readonly QueryParameterNameOptions cityQueryNames = new("cities_");
+private void SelectProduct(Product product) =&gt; selectedProduct = product;</code></pre>
+    <p>La navegación por URL también admite SSR estático. El clic de fila de este ejemplo necesita interactividad. El título identifica la columna de orden en la URL.</p>
+</details>
+<p class="mt-4"><a href="https://learn.microsoft.com/en-us/aspnet/core/blazor/components/quickgrid?view=aspnetcore-11.0">Documentación oficial de Microsoft</a></p>
